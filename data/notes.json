@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Learn Express.js",
+    "content": "Understand middleware and routing.",
+    "createdAt": "2026-12-17T10:00:00.000Z",
+    "updatedAt": "2026-12-17T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Design MongoDB Schemas",
+    "content": "Define indexes, relationships, and validation rules for users and notes.",
+    "createdAt": "2026-12-17T10:05:00.000Z",
+    "updatedAt": "2026-12-17T10:15:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Set Up JWT Authentication",
+    "content": "Implement access and refresh token rotation with HTTP-only cookies.",
+    "createdAt": "2026-12-17T10:10:00.000Z",
+    "updatedAt": "2026-12-17T10:10:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "Write API Error Handling",
+    "content": "Create a centralized Express error middleware returning consistent status codes.",
+    "createdAt": "2026-12-17T10:20:00.000Z",
+    "updatedAt": "2026-12-17T10:30:00.000Z"
+  },
+  {
+    "id": 5,
+    "title": "Configure Environment Variables",
+    "content": "Validate PORT, database URLs, and secrets on startup using dotenv.",
+    "createdAt": "2026-12-17T10:35:00.000Z",
+    "updatedAt": "2026-12-17T10:35:00.000Z"
+  },
+  {
+    "id": 6,
+    "title": "Add Request Validation",
+    "content": "Validate query params, headers, and request bodies before hitting controllers.",
+    "createdAt": "2026-12-17T10:45:00.000Z",
+    "updatedAt": "2026-12-17T10:50:00.000Z"
+  },
+  {
+    "id": 7,
+    "title": "Implement Pagination & Filtering",
+    "content": "Support limit, page, sort, and search query parameters on list endpoints.",
+    "createdAt": "2026-12-17T11:00:00.000Z",
+    "updatedAt": "2026-12-17T11:00:00.000Z"
+  },
+  {
+    "id": 8,
+    "title": "Set Up Rate Limiting",
+    "content": "Protect public and authentication routes against brute-force requests.",
+    "createdAt": "2026-12-17T11:10:00.000Z",
+    "updatedAt": "2026-12-17T11:12:00.000Z"
+  },
+  {
+    "id": 9,
+    "title": "Write Integration Tests",
+    "content": "Test CRUD endpoints, edge cases, and unauthorized access responses.",
+    "createdAt": "2026-12-17T11:20:00.000Z",
+    "updatedAt": "2026-12-17T11:40:00.000Z"
+  },
+  {
+    "id": 10,
+    "title": "Prepare Production Deployment",
+    "content": "Enable compression, structured logging, health checks, and process management.",
+    "createdAt": "2026-12-17T11:50:00.000Z",
+    "updatedAt": "2026-12-17T12:00:00.000Z"
+  }
+]
