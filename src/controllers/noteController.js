@@ -49,37 +49,50 @@ async function getNoteById(req, res) {
 }
 
 async function createNote(req, res) {
-  const { title, content } = req.body;
   try {
+    const { title, content } = req.body ?? {};
+
     if (
       typeof title !== "string" ||
-      title.trim() === "" ||
+      !title.trim() ||
       typeof content !== "string" ||
-      content.trim() === ""
+      !content.trim()
     ) {
       return res.status(400).json({
-        message: "Title and Content are required",
+        success: false,
+        message: "Title and content must be non-empty strings.",
       });
     }
 
     const notes = await readFile();
     const newId = getNextId(notes);
+    const now = new Date().toISOString();
+
     const newNote = {
       id: newId,
-      title: title,
-      content: content,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      title: title.trim(),
+      content: content.trim(),
+      createdAt: now,
+      updatedAt: now,
     };
+
     notes.push(newNote);
+
     await writeFile(notes);
 
     return res.status(201).json({
       success: true,
-      results: notes.length,
-      data: notes,
+      data: newNote,
     });
-  } catch (error) {}
+  } catch (error) {
+    console.error("Failed to create note:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to create note.",
+    });
+  }
 }
+
 
 module.exports = { getAllNotes, getNoteById, createNote };

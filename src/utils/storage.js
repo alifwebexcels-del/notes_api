@@ -23,6 +23,10 @@ async function readFile() {
 }
 
 async function writeFile(notes = []) {
+  if (!Array.isArray(notes)) {
+    throw new TypeError("Notes must be an array.");
+  }
+  
   const dir = path.dirname(dataFile);
 
   await fs.mkdir(dir, { recursive: true });

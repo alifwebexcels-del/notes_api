@@ -68,5 +68,12 @@
     "content": "Enable compression, structured logging, health checks, and process management.",
     "createdAt": "2026-12-17T11:50:00.000Z",
     "updatedAt": "2026-12-17T12:00:00.000Z"
+  },
+  {
+    "id": 11,
+    "title": "Dummy Teak",
+    "content": "Dummy Content",
+    "createdAt": "2026-12-18T10:55:30.449Z",
+    "updatedAt": "2026-12-18T10:55:30.449Z"
   }
 ]
