@@ -21,14 +21,16 @@ async function getAllNotes(req, res) {
 }
 
 async function getNoteById(req, res) {
-  const noteId = Number(req.params.id);
   try {
-    const notes = await readFile();
+    const noteId = Number(req.params?.id) || 0;
+
     if (!Number.isSafeInteger(noteId) || noteId <= 0) {
       return res.status(400).json({
         message: "Invalid Id",
       });
     }
+
+    const notes = await readFile();
 
     const requestedNote = notes.find((note) => note.id === noteId);
 
