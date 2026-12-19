@@ -26,7 +26,8 @@ async function getNoteById(req, res) {
 
     if (!Number.isSafeInteger(noteId) || noteId <= 0) {
       return res.status(400).json({
-        message: "Invalid Id",
+        success: false,
+        message: "Id should be a valid positive number",
       });
     }
 
@@ -156,4 +157,50 @@ async function updateNoteById(req, res) {
   }
 }
 
-module.exports = { getAllNotes, getNoteById, createNote, updateNoteById };
+async function deleteNoteById(req, res) {
+  try {
+    const noteId = Number(req.params.id);
+
+    if (!Number.isSafeInteger(noteId) || noteId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Id should be a valid positive number",
+      });
+    }
+
+    const notes = await readFile();
+
+    const noteToDelete = notes.findIndex((note) => note?.id === noteId);
+
+    if (noteToDelete === -1) {
+      return res.status(404).json({
+        success: false,
+        message: `Note with id ${noteId} not found`,
+      });
+    }
+    // const newNotes = notes.map(note => noteId?.id)
+
+    const updatedNote = notes.filter((note) => note?.id !== noteId);
+
+    await writeFile(updatedNote);
+
+    return res.status(200).json({
+      success: true,
+      data: updatedNote,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete note",
+    });
+  }
+}
+
+module.exports = {
+  getAllNotes,
+  getNoteById,
+  createNote,
+  updateNoteById,
+  deleteNoteById,
+};
