@@ -96,5 +96,62 @@ async function createNote(req, res) {
   }
 }
 
+async function updateNoteById(req, res) {
+  try {
+    const noteId = Number(req.params.id);
+    const { title, content } = req.body || {};
 
-module.exports = { getAllNotes, getNoteById, createNote };
+    if (!Number.isSafeInteger(noteId) || noteId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Id should be a valid positive number",
+      });
+    }
+
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof content !== "string" ||
+      !content.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Title and content must be non-empty strings.",
+      });
+    }
+
+    const notes = await readFile();
+    const index = notes.findIndex((note) => Number(note?.id) === noteId);
+
+    if (index === -1) {
+      return res.status(404).json({
+        success: false,
+        message: `Note with id ${noteId} not found`,
+      });
+    }
+
+    const updatedNote = {
+      ...notes[index],
+      title: title.trim(),
+      content: content.trim(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    const newNotes = notes.map((note, i) => (i === index ? updatedNote : note));
+    await writeFile(newNotes);
+
+    return res.status(200).json({
+      success: true,
+      results: newNotes.length,
+      data: updatedNote,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update note",
+    });
+  }
+}
+
+module.exports = { getAllNotes, getNoteById, createNote, updateNoteById };
