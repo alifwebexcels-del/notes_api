@@ -22,7 +22,7 @@ async function getAllNotes(req, res) {
 
 async function getNoteById(req, res) {
   try {
-    const noteId = Number(req.params?.id) || 0;
+    const noteId = Number(req.params?.id);
 
     if (!Number.isSafeInteger(noteId) || noteId <= 0) {
       return res.status(400).json({
@@ -44,8 +44,11 @@ async function getNoteById(req, res) {
       note: requestedNote,
     });
   } catch (error) {
-    return res.status(404).json({
-      message: "No Data Found!",
+    console.error("Failed to retrieve note:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to retrieve note.",
     });
   }
 }
@@ -99,7 +102,7 @@ async function createNote(req, res) {
 async function updateNoteById(req, res) {
   try {
     const noteId = Number(req.params.id);
-    const { title, content } = req.body || {};
+    const { title, content } = req.body ?? {};
 
     if (!Number.isSafeInteger(noteId) || noteId <= 0) {
       return res.status(400).json({
@@ -142,7 +145,6 @@ async function updateNoteById(req, res) {
 
     return res.status(200).json({
       success: true,
-      results: newNotes.length,
       data: updatedNote,
     });
   } catch (error) {
