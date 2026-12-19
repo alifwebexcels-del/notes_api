@@ -178,8 +178,7 @@ async function deleteNoteById(req, res) {
         message: `Note with id ${noteId} not found`,
       });
     }
-    // const newNotes = notes.map(note => noteId?.id)
-
+    
     const updatedNote = notes.filter((note) => note?.id !== noteId);
 
     await writeFile(updatedNote);
